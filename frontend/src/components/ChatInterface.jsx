@@ -52,7 +52,10 @@ export default function ChatInterface({ onReset }) {
     setIsLoading(true);
 
     try {
-      const apiBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      let apiBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      if (apiBaseUrl.endsWith('/')) {
+        apiBaseUrl = apiBaseUrl.slice(0, -1);
+      }
       const response = await axios.post(`${apiBaseUrl}/chat`, {
         query: userMessage,
         history: formattedHistory
