@@ -1,0 +1,17 @@
+# Virtual Environment
+backend/venv/
+backend/env/
+backend/.env
+backend/faiss_index/
+
+# Python caching
+backend/__pycache__/
+backend/**/*.pyc
+
+# Node dependencies
+frontend/node_modules/
+frontend/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
