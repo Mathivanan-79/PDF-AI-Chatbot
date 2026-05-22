@@ -55,8 +55,9 @@ export default function UploadSection({ onUploadSuccess }) {
     formData.append('file', selectedFile);
 
     try {
+      const apiBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
       // Point this to your backend URL
-      const response = await axios.post('http://localhost:8000/upload', formData, {
+      const response = await axios.post(`${apiBaseUrl}/upload`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
